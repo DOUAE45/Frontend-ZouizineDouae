@@ -1,0 +1,94 @@
+<div class="container">
+
+  <header>
+    <span class="subtitle">PRODUCT STUDIO</span>
+    <h1>Gestion des produits</h1>
+    <p>Angular - Spring Boot - PostgreSQL</p>
+  </header>
+
+  <div class="stats">
+    <span>Nombre de produits</span>
+    <strong>{{ products().length }}</strong>
+  </div>
+
+  @if (errorMessage()) {
+    <div class="alert error">{{ errorMessage() }}</div>
+  }
+
+  @if (successMessage()) {
+    <div class="alert success">{{ successMessage() }}</div>
+  }
+
+  <section class="panel">
+    <h2>{{ editingId !== null ? 'Modifier un produit' : 'Ajouter un produit' }}</h2>
+
+    <form (ngSubmit)="saveProduct()">
+      <div class="fields">
+        <div class="field">
+          <label for="name">Nom du produit</label>
+          <input id="name" name="name"
+                 [(ngModel)]="product.name"
+                 placeholder="Ex : Ordinateur"
+                 required>
+        </div>
+
+        <div class="field">
+          <label for="price">Prix (DH)</label>
+          <input id="price" name="price"
+                 type="number"
+                 [(ngModel)]="product.price"
+                 min="0.01" step="0.01" required>
+        </div>
+      </div>
+
+      <button type="submit" class="primary">
+        {{ editingId !== null ? 'Enregistrer' : '+ Ajouter le produit' }}
+      </button>
+
+      @if (editingId !== null) {
+        <button type="button" class="cancel" (click)="resetForm()">
+          Annuler
+        </button>
+      }
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>Liste des produits</h2>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nom du produit</th>
+            <th>Prix (DH)</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (p of products(); track p.id) {
+            <tr>
+              <td>#{{ p.id }}</td>
+              <td>{{ p.name }}</td>
+              <td>{{ p.price }} DH</td>
+              <td>
+                <button class="edit" title="Modifier" aria-label="Modifier" (click)="editProduct(p)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m16 3 5 5L8 21H3v-5Z"/><path d="m13 6 5 5"/></svg></button>
+                <button class="delete" title="Supprimer" aria-label="Supprimer" (click)="deleteProduct(p.id!)"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/></svg></button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4">Aucun produit disponible.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>TP Angular - Gestion des produits</footer>
+
+</div>
+
